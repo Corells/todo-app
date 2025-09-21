@@ -1,3 +1,5 @@
+import { compareAsc } from "date-fns";
+
 class Project {
     #title;
     #todoList;
@@ -23,6 +25,22 @@ class Project {
      */
     removeItem(index) {
         this.#todoList.splice(index, 1);
+    }
+    
+    sortByTitle() {
+        this.#todoList.sort((a, b) => a.title.localeCompare(b.title));
+    }
+
+    sortByDueDate() {
+        this.#todoList.sort((a, b) => compareAsc(a.dueDate, b.dueDate));
+    }
+
+    sortByPriority() {
+        this.#todoList.sort((a, b) => b.priority.value - a.priority.value);
+    }
+
+    sortByTag() {
+        this.#todoList.sort((a, b) => a.tag.localeCompare(b.tag));
     }
 
     set title(newTitle) {

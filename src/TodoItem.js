@@ -9,7 +9,7 @@ class TodoItem {
      * @param {string} title 
      * @param {string} description 
      * @param {Date} dueDate 
-     * @param {Number} priority 
+     * @param {Object} priority 
      * @param {string} tag 
      */
     constructor(title, description, dueDate, priority, tag) {
