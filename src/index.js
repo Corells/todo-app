@@ -7,16 +7,24 @@ import {format} from "date-fns";
 const renderDisplay = (function () {
     const display = document.querySelector("body");
 
-    const updateTodoListDisplay = () => {
-        
+    const updateTodoItemDisplay = (todoItem) => {
+        const tableRow = document.createElement("tr");
+        for (const key in todoItem) {
+            const tableData = document.createElement("td");
+
+            if (!Object.hasOwn(object, key)) continue;
+            const element = object[key];
+            
+            if (element instanceof Priorities)
+                tableData.textContent = element.name;
+            else
+                tableData.textContent = element;
+
+            tableRow.appendChild(tableData);
+        }
     };
 
-    const updateProjectDisplay = (project) => {
-        const projectDisplay = document.createElement("div");
-        const projectTitle = document.createElement("h1");
-        projectTitle.textContent = project.title;
-        projectDisplay.appendChild(projectTitle);
-
+    const updateTodoListDisplay = (project) => {
         const table = document.createElement("table");
         const tableHeader = document.createElement("thead");
         table.appendChild(tableHeader);
@@ -43,26 +51,21 @@ const renderDisplay = (function () {
 
         const tableBody = document.createElement("tbody");
         for (const todoItem of project.todoList) {
-            const tableRow = document.createElement("tr");
-            for (const key in todoItem) {
-                const tableData = document.createElement("td");
-
-                if (!Object.hasOwn(object, key)) continue;
-                const element = object[key];
-                
-                if (element instanceof Priorities)
-                    tableData.textContent = element.name;
-                else
-                    tableData.textContent = element;
-
-                tableRow.appendChild(tableData);
-            }
-
+            updateTodoItemDisplay(todoItem);
             tableBody.appendChild(tableRow);
         }
 
         table.appendChild(tableBody);
-        projectDisplay.appendChild(table);
+
+        return table;
+    };
+
+    const updateProjectDisplay = (project) => {
+        const projectDisplay = document.createElement("div");
+        const projectTitle = document.createElement("h1");
+        projectTitle.textContent = project.title;
+        projectDisplay.appendChild(projectTitle);
+        projectDisplay.appendChild(updateTodoListDisplay(project));
 
         return projectDisplay
     };
