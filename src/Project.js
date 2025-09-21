@@ -6,7 +6,7 @@ class Project {
      * @param {string} title 
      * @param {Array<TodoItem>} todoList 
      */
-    constructor(title, todoList) {
+    constructor(title, todoList = []) {
         this.#title = title;
         this.#todoList = todoList;
     }
