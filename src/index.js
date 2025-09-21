@@ -15,6 +15,9 @@ const renderDisplay = (function () {
         const itemDueDate = document.createElement("td");
         const itemPriority = document.createElement("td");
         const itemTag = document.createElement("td");
+        const actionButtons = document.createElement("td");
+        const editButton = document.createElement("button");
+        const deleteButton = document.createElement("button");
 
         itemTitle.textContent = todoItem.title;
         itemTitle.setAttribute("id", `title-project${projectIndex}-item${itemIndex}`);
@@ -31,11 +34,18 @@ const renderDisplay = (function () {
         itemTag.textContent = todoItem.tag;
         itemTag.setAttribute("id", `tag-project${projectIndex}-item${itemIndex}`);
 
+        editButton.setAttribute("id", `edit-project${projectIndex}-item${itemIndex}`);
+        deleteButton.setAttribute("id", `delete-project${projectIndex}-item${itemIndex}`);
+
+        actionButtons.appendChild(editButton);
+        actionButtons.appendChild(deleteButton);
+
         tableRow.appendChild(itemTitle);
         tableRow.appendChild(itemDescription);
         tableRow.appendChild(itemDueDate);
         tableRow.appendChild(itemPriority);
         tableRow.appendChild(itemTag);
+        tableRow.appendChild(actionButtons);
 
         return tableRow;
     };
@@ -64,6 +74,10 @@ const renderDisplay = (function () {
         const tagHead = document.createElement("th");
         tagHead.textContent = "Tag";
         tableHeader.appendChild(tagHead);
+
+        const actionsHead = document.createElement("th");
+        actionsHead.textContent = "Actions";
+        tableHeader.appendChild(actionsHead);
 
         const tableBody = document.createElement("tbody");
 
