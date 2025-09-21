@@ -7,24 +7,40 @@ import {format} from "date-fns";
 const renderDisplay = (function () {
     const display = document.querySelector("body");
 
-    const updateTodoItemDisplay = (todoItem) => {
+    const updateTodoItemDisplay = (todoItem, projectIndex, itemIndex) => {
         const tableRow = document.createElement("tr");
-        for (const key in todoItem) {
-            const tableData = document.createElement("td");
 
-            if (!Object.hasOwn(object, key)) continue;
-            const element = object[key];
-            
-            if (element instanceof Priorities)
-                tableData.textContent = element.name;
-            else
-                tableData.textContent = element;
+        const itemTitle = document.createElement("td");
+        const itemDescription = document.createElement("td");
+        const itemDueDate = document.createElement("td");
+        const itemPriority = document.createElement("td");
+        const itemTag = document.createElement("td");
 
-            tableRow.appendChild(tableData);
-        }
+        itemTitle.textContent = todoItem.title;
+        itemTitle.setAttribute("id", `title-project${projectIndex}-item${itemIndex}`);
+
+        itemDescription.textContent = todoItem.description;
+        itemDescription.setAttribute("id", `description-project${projectIndex}-item${itemIndex}`);
+
+        itemDueDate.textContent = todoItem.dueDate;
+        itemDueDate.setAttribute("id", `due-date-project${projectIndex}-item${itemIndex}`);
+
+        itemPriority.textContent = todoItem.priority.name;
+        itemPriority.setAttribute("id", `priority-project${projectIndex}-item${itemIndex}`);
+
+        itemTag.textContent = todoItem.tag;
+        itemTag.setAttribute("id", `tag-project${projectIndex}-item${itemIndex}`);
+
+        tableRow.appendChild(itemTitle);
+        tableRow.appendChild(itemDescription);
+        tableRow.appendChild(itemDueDate);
+        tableRow.appendChild(itemPriority);
+        tableRow.appendChild(itemTag);
+
+        return tableRow;
     };
 
-    const updateTodoListDisplay = (project) => {
+    const updateTodoListDisplay = (project, index) => {
         const table = document.createElement("table");
         const tableHeader = document.createElement("thead");
         table.appendChild(tableHeader);
@@ -50,9 +66,9 @@ const renderDisplay = (function () {
         tableHeader.appendChild(tagHead);
 
         const tableBody = document.createElement("tbody");
-        for (const todoItem of project.todoList) {
-            updateTodoItemDisplay(todoItem);
-            tableBody.appendChild(tableRow);
+
+        for (let i = 0; i < project.todoList.length; i++) {
+            tableBody.appendChild(updateTodoItemDisplay(project.todoList[i], index, i));
         }
 
         table.appendChild(tableBody);
@@ -60,12 +76,13 @@ const renderDisplay = (function () {
         return table;
     };
 
-    const updateProjectDisplay = (project) => {
+    const updateProjectDisplay = (project, index) => {
         const projectDisplay = document.createElement("div");
+        projectDisplay.setAttribute("id", "project-" + index);
         const projectTitle = document.createElement("h1");
         projectTitle.textContent = project.title;
         projectDisplay.appendChild(projectTitle);
-        projectDisplay.appendChild(updateTodoListDisplay(project));
+        projectDisplay.appendChild(updateTodoListDisplay(project, index));
 
         return projectDisplay
     };
@@ -74,13 +91,20 @@ const renderDisplay = (function () {
      * @param {Array<Project>} projectList 
      */
     const updateProjectListDisplay = (projectList) => {
-        for (const project of projectList) {
-            display.appendChild(updateProjectDisplay(project));
+        display.replaceChildren();
+
+        for (let i = 0; i < projectList.length; i++) {
+            display.appendChild(updateProjectDisplay(projectList[i], i));
         }
     };
 
     return {updateProjectListDisplay};
 })();
+
+function addNewItem(projectList, projectIndex, title, description, date, priority, tag) {
+    projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
+    renderDisplay.updateProjectListDisplay(projectList);
+}
 
 function addProject(projectList, title) {
     projectList.push(new Project(title));
@@ -94,7 +118,13 @@ function removeProject(projectList, index) {
 
 function main() {
     const projectList = [];
-    addProject(projectList, "Default");
+    addProject(projectList, "Project1");
+    addProject(projectList, "Project2");
+    addProject(projectList, "Project3");
+    removeProject(projectList, 1);
+
+    const date = format(new Date(), "Pp");
+    addNewItem(projectList, 0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
 };
 
 main();
