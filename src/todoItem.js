@@ -1,0 +1,64 @@
+class todoItem {
+    #title;
+    #description;
+    #dueDate;
+    #priority;
+    #tag;
+
+    /**
+     * @param {string} title 
+     * @param {string} description 
+     * @param {Date} dueDate 
+     * @param {int} priority 
+     * @param {string} tag 
+     */
+    constructor(title, description, dueDate, priority, tag) {
+        this.#title = title;
+        this.#description = description;
+        this.#dueDate = dueDate;
+        this.#priority = priority;
+        this.#tag = tag;
+    }
+
+    set title(newTitle) {
+        this.#title = newTitle;
+    }
+
+    set description(newDescription) {
+        this.#description = newDescription;
+    }
+
+    set dueDate(newDueDate) {
+        this.#dueDate = newDueDate;
+    }
+
+    set priority(newPriority) {
+        this.#priority = newPriority;
+    }
+
+    set tag(newTag) {
+        this.#tag = newTag;
+    }
+
+    get title() {
+        return this.#title;
+    }
+
+    get description() {
+        return this.#description;
+    }
+
+    get dueDate() {
+        return this.#dueDate;
+    }
+
+    get priority() {
+        return this.#priority;
+    }
+
+    get tag() {
+        return this.#tag;
+    }
+}
+
+export default todoItem;
