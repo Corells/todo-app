@@ -7,63 +7,72 @@ import {format} from "date-fns";
 const renderDisplay = (function () {
     const display = document.querySelector("body");
 
+    const updateTodoListDisplay = () => {
+        
+    };
+
+    const updateProjectDisplay = (project) => {
+        const projectDisplay = document.createElement("div");
+        const projectTitle = document.createElement("h1");
+        projectTitle.textContent = project.title;
+        projectDisplay.appendChild(projectTitle);
+
+        const table = document.createElement("table");
+        const tableHeader = document.createElement("thead");
+        table.appendChild(tableHeader);
+
+        const titleHead = document.createElement("th");
+        titleHead.textContent = "Title";
+        tableHeader.appendChild(titleHead);
+
+        const descriptionHead = document.createElement("th");
+        descriptionHead.textContent = "Description";
+        tableHeader.appendChild(descriptionHead);
+
+        const dueDateHead = document.createElement("th");
+        dueDateHead.textContent = "Due Date";
+        tableHeader.appendChild(dueDateHead);
+
+        const priorityHead = document.createElement("th");
+        priorityHead.textContent = "Priority";
+        tableHeader.appendChild(priorityHead);
+
+        const tagHead = document.createElement("th");
+        tagHead.textContent = "Tag";
+        tableHeader.appendChild(tagHead);
+
+        const tableBody = document.createElement("tbody");
+        for (const todoItem of project.todoList) {
+            const tableRow = document.createElement("tr");
+            for (const key in todoItem) {
+                const tableData = document.createElement("td");
+
+                if (!Object.hasOwn(object, key)) continue;
+                const element = object[key];
+                
+                if (element instanceof Priorities)
+                    tableData.textContent = element.name;
+                else
+                    tableData.textContent = element;
+
+                tableRow.appendChild(tableData);
+            }
+
+            tableBody.appendChild(tableRow);
+        }
+
+        table.appendChild(tableBody);
+        projectDisplay.appendChild(table);
+
+        return projectDisplay
+    };
+
     /**
      * @param {Array<Project>} projectList 
      */
     const updateProjectListDisplay = (projectList) => {
         for (const project of projectList) {
-            const projectDisplay = document.createElement("div");
-            const projectTitle = document.createElement("h1");
-            projectTitle.textContent = project.title;
-            projectDisplay.appendChild(projectTitle);
-
-            const table = document.createElement("table");
-            const tableHeader = document.createElement("thead");
-            table.appendChild(tableHeader);
-
-            const titleHead = document.createElement("th");
-            titleHead.textContent = "Title";
-            tableHeader.appendChild(titleHead);
-
-            const descriptionHead = document.createElement("th");
-            descriptionHead.textContent = "Description";
-            tableHeader.appendChild(descriptionHead);
-
-            const dueDateHead = document.createElement("th");
-            dueDateHead.textContent = "Due Date";
-            tableHeader.appendChild(dueDateHead);
-
-            const priorityHead = document.createElement("th");
-            priorityHead.textContent = "Priority";
-            tableHeader.appendChild(priorityHead);
-
-            const tagHead = document.createElement("th");
-            tagHead.textContent = "Tag";
-            tableHeader.appendChild(tagHead);
-
-            const tableBody = document.createElement("tbody");
-            for (const todoItem of project.todoList) {
-                const tableRow = document.createElement("tr");
-                for (const key in todoItem) {
-                    const tableData = document.createElement("td");
-
-                    if (!Object.hasOwn(object, key)) continue;
-                    const element = object[key];
-                    
-                    if (element instanceof Priorities)
-                        tableData.textContent = element.name;
-                    else
-                        tableData.textContent = element;
-
-                    tableRow.appendChild(tableData);
-                }
-
-                tableBody.appendChild(tableRow);
-            }
-
-            table.appendChild(tableBody);
-            projectDisplay.appendChild(table);
-            display.appendChild(projectDisplay);
+            display.appendChild(updateProjectDisplay(project));
         }
     };
 
