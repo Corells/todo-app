@@ -1,4 +1,4 @@
-class todoItem {
+class TodoItem {
     #title;
     #description;
     #dueDate;
@@ -9,7 +9,7 @@ class todoItem {
      * @param {string} title 
      * @param {string} description 
      * @param {Date} dueDate 
-     * @param {int} priority 
+     * @param {Number} priority 
      * @param {string} tag 
      */
     constructor(title, description, dueDate, priority, tag) {
@@ -61,4 +61,4 @@ class todoItem {
     }
 }
 
-export default todoItem;
+export default TodoItem;

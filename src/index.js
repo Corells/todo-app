@@ -1,4 +1,4 @@
 import "./styles.css";
-import todoItem from "./todoItem";
+import TodoItem from "./TodoItem";
+import Project from "./Project";
 
-console.log("testing");
