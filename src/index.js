@@ -105,7 +105,7 @@ const renderDisplay = (function () {
         deleteProjectButton.textContent = "Delete Project";
         projectDisplay.appendChild(editProjectButton);
         projectDisplay.appendChild(deleteProjectButton);
-        
+
         projectDisplay.appendChild(updateTodoListDisplay(project, index));
 
         return projectDisplay
@@ -128,6 +128,11 @@ const renderDisplay = (function () {
 
     return {updateProjectListDisplay};
 })();
+
+function deleteItem(projectList, projectIndex, itemIndex) {
+    projectList[projectIndex].removeItem(itemIndex);
+    renderDisplay.updateProjectListDisplay(projectList);
+}
 
 function addNewItem(projectList, projectIndex, title, description, date, priority, tag) {
     projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
@@ -153,6 +158,13 @@ function main() {
 
     const date = format(new Date(), "Pp");
     addNewItem(projectList, 0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(projectList, 0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(projectList, 0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(projectList, 1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(projectList, 1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
+
+    deleteItem(projectList, 0, 1);
+    deleteItem(projectList, 1, 0);
 };
 
 main();
