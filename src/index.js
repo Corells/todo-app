@@ -35,7 +35,9 @@ const renderDisplay = (function () {
         itemTag.setAttribute("id", `tag-project${projectIndex}-item${itemIndex}`);
 
         editButton.setAttribute("id", `edit-project${projectIndex}-item${itemIndex}`);
+        editButton.textContent = "Edit";
         deleteButton.setAttribute("id", `delete-project${projectIndex}-item${itemIndex}`);
+        deleteButton.textContent = "Delete";
 
         actionButtons.appendChild(editButton);
         actionButtons.appendChild(deleteButton);
@@ -96,6 +98,14 @@ const renderDisplay = (function () {
         const projectTitle = document.createElement("h1");
         projectTitle.textContent = project.title;
         projectDisplay.appendChild(projectTitle);
+
+        const editProjectButton = document.createElement("button");
+        editProjectButton.textContent = "Edit Project";
+        const deleteProjectButton = document.createElement("button");
+        deleteProjectButton.textContent = "Delete Project";
+        projectDisplay.appendChild(editProjectButton);
+        projectDisplay.appendChild(deleteProjectButton);
+        
         projectDisplay.appendChild(updateTodoListDisplay(project, index));
 
         return projectDisplay
@@ -110,6 +120,10 @@ const renderDisplay = (function () {
         for (let i = 0; i < projectList.length; i++) {
             display.appendChild(updateProjectDisplay(projectList[i], i));
         }
+
+        const addProjectButton = document.createElement("button");
+        addProjectButton.textContent = "Add Project"
+        display.appendChild(addProjectButton);
     };
 
     return {updateProjectListDisplay};
