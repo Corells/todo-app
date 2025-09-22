@@ -36,6 +36,7 @@ const renderDisplay = (function () {
 
         editButton.setAttribute("id", `edit-project${projectIndex}-item${itemIndex}`);
         editButton.textContent = "Edit";
+
         deleteButton.setAttribute("id", `delete-project${projectIndex}-item${itemIndex}`);
         deleteButton.textContent = "Delete";
 
@@ -129,42 +130,45 @@ const renderDisplay = (function () {
     return {updateProjectListDisplay};
 })();
 
-function deleteItem(projectList, projectIndex, itemIndex) {
-    projectList[projectIndex].removeItem(itemIndex);
-    renderDisplay.updateProjectListDisplay(projectList);
-}
-
-function addNewItem(projectList, projectIndex, title, description, date, priority, tag) {
-    projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
-    renderDisplay.updateProjectListDisplay(projectList);
-}
-
-function addProject(projectList, title) {
-    projectList.push(new Project(title));
-    renderDisplay.updateProjectListDisplay(projectList);
-}
-
-function removeProject(projectList, index) {
-    projectList.splice(index, 1);
-    renderDisplay.updateProjectListDisplay(projectList);
-}
-
-function main() {
+const main = (function () {
     const projectList = [];
-    addProject(projectList, "Project1");
-    addProject(projectList, "Project2");
-    addProject(projectList, "Project3");
-    removeProject(projectList, 1);
+
+    const deleteItem = (projectIndex, itemIndex) => {
+        projectList[projectIndex].removeItem(itemIndex);
+        renderDisplay.updateProjectListDisplay(projectList);
+    };
+
+    const addNewItem = (projectIndex, title, description, date, priority, tag) => {
+        projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
+        renderDisplay.updateProjectListDisplay(projectList);
+    };
+
+    const addProject = (title) => {
+        projectList.push(new Project(title));
+        renderDisplay.updateProjectListDisplay(projectList);
+    };
+
+    const removeProject = (index) => {
+        projectList.splice(index, 1);
+        renderDisplay.updateProjectListDisplay(projectList);
+    };
+
+    const getProjectList = () => projectList;
+
+    addProject("Project1");
+    addProject("Project2");
+    addProject("Project3");
+    removeProject(1);
 
     const date = format(new Date(), "Pp");
-    addNewItem(projectList, 0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(projectList, 0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(projectList, 0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(projectList, 1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(projectList, 1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
 
-    deleteItem(projectList, 0, 1);
-    deleteItem(projectList, 1, 0);
-};
+    deleteItem(0, 1);
+    deleteItem(1, 0);
 
-main();
+    return {deleteItem, addNewItem, addProject, removeProject, getProjectList};
+})();
