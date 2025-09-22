@@ -112,14 +112,11 @@ const renderDisplay = (function () {
         return projectDisplay
     };
 
-    /**
-     * @param {Array<Project>} projectList 
-     */
-    const updateProjectListDisplay = (projectList) => {
+    const updateProjectListDisplay = () => {
         display.replaceChildren();
 
-        for (let i = 0; i < projectList.length; i++) {
-            display.appendChild(updateProjectDisplay(projectList[i], i));
+        for (let i = 0; i < main.getProjectList().length; i++) {
+            display.appendChild(updateProjectDisplay(main.getProjectList()[i], i));
         }
 
         const addProjectButton = document.createElement("button");
@@ -135,40 +132,40 @@ const main = (function () {
 
     const deleteItem = (projectIndex, itemIndex) => {
         projectList[projectIndex].removeItem(itemIndex);
-        renderDisplay.updateProjectListDisplay(projectList);
+        renderDisplay.updateProjectListDisplay();
     };
 
     const addNewItem = (projectIndex, title, description, date, priority, tag) => {
         projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
-        renderDisplay.updateProjectListDisplay(projectList);
+        renderDisplay.updateProjectListDisplay();
     };
 
     const addProject = (title) => {
         projectList.push(new Project(title));
-        renderDisplay.updateProjectListDisplay(projectList);
+        renderDisplay.updateProjectListDisplay();
     };
 
     const removeProject = (index) => {
         projectList.splice(index, 1);
-        renderDisplay.updateProjectListDisplay(projectList);
+        renderDisplay.updateProjectListDisplay();
     };
 
     const getProjectList = () => projectList;
 
-    addProject("Project1");
-    addProject("Project2");
-    addProject("Project3");
-    removeProject(1);
-
-    const date = format(new Date(), "Pp");
-    addNewItem(0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
-
-    deleteItem(0, 1);
-    deleteItem(1, 0);
-
     return {deleteItem, addNewItem, addProject, removeProject, getProjectList};
 })();
+
+main.addProject("Project1");
+main.addProject("Project2");
+main.addProject("Project3");
+main.removeProject(1);
+
+const date = format(new Date(), "Pp");
+main.addNewItem(0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
+main.addNewItem(0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
+main.addNewItem(0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
+main.addNewItem(1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
+main.addNewItem(1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
+
+main.deleteItem(0, 1);
+main.deleteItem(1, 0);
