@@ -8,6 +8,8 @@ const renderDisplay = (function () {
     const display = document.querySelector("body");
 
     const updateTodoItemDisplay = (todoItem, projectIndex, itemIndex) => {
+
+
         const tableRow = document.createElement("tr");
 
         const itemTitle = document.createElement("td");
@@ -53,8 +55,9 @@ const renderDisplay = (function () {
         return tableRow;
     };
 
-    const updateTodoListDisplay = (project, index) => {
-        const table = document.createElement("table");
+    const updateTodoListDisplay = (table, project, index) => {
+        table.replaceChildren();
+
         const tableHeader = document.createElement("thead");
         table.appendChild(tableHeader);
 
@@ -107,16 +110,18 @@ const renderDisplay = (function () {
         projectDisplay.appendChild(editProjectButton);
         projectDisplay.appendChild(deleteProjectButton);
 
-        projectDisplay.appendChild(updateTodoListDisplay(project, index));
+        const table = document.createElement("table");
+
+        projectDisplay.appendChild(updateTodoListDisplay(table, project, index));
 
         return projectDisplay
     };
 
-    const updateProjectListDisplay = () => {
+    const updateProjectListDisplay = (projectList) => {
         display.replaceChildren();
 
-        for (let i = 0; i < main.getProjectList().length; i++) {
-            display.appendChild(updateProjectDisplay(main.getProjectList()[i], i));
+        for (let i = 0; i < projectList.length; i++) {
+            display.appendChild(updateProjectDisplay(projectList[i], i));
         }
 
         const addProjectButton = document.createElement("button");
@@ -124,48 +129,48 @@ const renderDisplay = (function () {
         display.appendChild(addProjectButton);
     };
 
-    return {updateProjectListDisplay};
+    return {updateProjectListDisplay, updateTodoListDisplay};
 })();
 
-const main = (function () {
+function deleteItem(projectList, projectIndex, itemIndex) {
+    projectList[projectIndex].removeItem(itemIndex);
+    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+}
+
+function addNewItem(projectList, projectIndex, title, description, date, priority, tag) {
+    projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
+    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+}
+
+function addProject(projectList, title) {
+    projectList.push(new Project(title));
+    renderDisplay.updateProjectListDisplay(projectList);
+}
+
+function removeProject(projectList, index) {
+    projectList.splice(index, 1);
+    renderDisplay.updateProjectListDisplay(projectList);
+}
+
+function main() {
     const projectList = [];
+    addProject(projectList, "Project1");
+    addProject(projectList, "Project2");
+    addProject(projectList, "Project3");
+    removeProject(projectList, 1);
 
-    const deleteItem = (projectIndex, itemIndex) => {
-        projectList[projectIndex].removeItem(itemIndex);
-        renderDisplay.updateProjectListDisplay();
-    };
+    const date = format(new Date(), "Pp");
+    addNewItem(projectList, 0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(projectList, 0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(projectList, 0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(projectList, 1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(projectList, 1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
 
-    const addNewItem = (projectIndex, title, description, date, priority, tag) => {
-        projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
-        renderDisplay.updateProjectListDisplay();
-    };
+    deleteItem(projectList, 0, 1);
+    deleteItem(projectList, 1, 0);
 
-    const addProject = (title) => {
-        projectList.push(new Project(title));
-        renderDisplay.updateProjectListDisplay();
-    };
+    console.log(projectList);
+    
+};
 
-    const removeProject = (index) => {
-        projectList.splice(index, 1);
-        renderDisplay.updateProjectListDisplay();
-    };
-
-    const getProjectList = () => projectList;
-
-    return {deleteItem, addNewItem, addProject, removeProject, getProjectList};
-})();
-
-main.addProject("Project1");
-main.addProject("Project2");
-main.addProject("Project3");
-main.removeProject(1);
-
-const date = format(new Date(), "Pp");
-main.addNewItem(0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
-main.addNewItem(0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
-main.addNewItem(0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
-main.addNewItem(1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
-main.addNewItem(1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
-
-main.deleteItem(0, 1);
-main.deleteItem(1, 0);
+main();
