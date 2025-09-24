@@ -212,7 +212,7 @@ function main() {
     addProject("Project3");
 
     const date = format(new Date(), "Pp");
-    addNewItem(0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(0, "Item1", "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas id quis laboriosam vero libero nisi, itaque accusantium dolor commodi. Nostrum amet non repudiandae quae illum facere. Eius aut officia consectetur?", date, Priorities.HIGH, "PERSONAL");
     addNewItem(0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
     addNewItem(0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
     addNewItem(1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
