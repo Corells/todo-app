@@ -17,8 +17,10 @@ const renderDisplay = (function () {
         const itemPriority = document.createElement("td");
         const itemTag = document.createElement("td");
         const actionButtons = document.createElement("td");
-        const editButton = document.createElement("button");
+        const viewButton = document.createElement("button");
         const deleteButton = document.createElement("button");
+
+        tableRow.setAttribute("id", `project${projectIndex}-item${itemIndex}`);
 
         itemTitle.textContent = todoItem.title;
         itemTitle.setAttribute("id", `title-project${projectIndex}-item${itemIndex}`);
@@ -35,14 +37,15 @@ const renderDisplay = (function () {
         itemTag.textContent = todoItem.tag;
         itemTag.setAttribute("id", `tag-project${projectIndex}-item${itemIndex}`);
 
-        editButton.setAttribute("id", `edit-project${projectIndex}-item${itemIndex}`);
-        editButton.textContent = "Edit";
+        viewButton.setAttribute("id", `edit-project${projectIndex}-item${itemIndex}`);
+        viewButton.textContent = "View";
+        viewButton.addEventListener("click", () => expandOrCollapseTodoItem(tableRow));
 
         deleteButton.setAttribute("id", `delete-project${projectIndex}-item${itemIndex}`);
         deleteButton.textContent = "Delete";
         deleteButton.addEventListener("click", () => deleteItem(projectIndex, itemIndex));
 
-        actionButtons.appendChild(editButton);
+        actionButtons.appendChild(viewButton);
         actionButtons.appendChild(deleteButton);
 
         tableRow.appendChild(itemTitle);
@@ -51,6 +54,8 @@ const renderDisplay = (function () {
         tableRow.appendChild(itemPriority);
         tableRow.appendChild(itemTag);
         tableRow.appendChild(actionButtons);
+
+        expandOrCollapseTodoItem(tableRow); // Needs to be called to initialize overflow styles
 
         return tableRow;
     };
@@ -171,6 +176,15 @@ const renderDisplay = (function () {
         const savedProjectTitle = document.querySelector(`#project-${index} > h1`);
         savedProjectTitle.setAttribute("contenteditable", "false");
         changeProjectTitle(savedProjectTitle.textContent, index);
+    };
+
+    const expandOrCollapseTodoItem = (tableRow) => {
+        const cells = tableRow.children;
+
+        for (const cell of cells) {
+            cell.style.overflow = cell.style.overflow === "hidden" ? "visible" : "hidden";
+            cell.style.whiteSpace = cell.style.whiteSpace === "nowrap" ? "wrap" : "nowrap";
+        }
     };
 
     const confirmAddProject = document.getElementById("confirm-add-project");

@@ -8,6 +8,7 @@ table {
 }
 
 td {
+    vertical-align: top;
     text-align: center;
     width: 30px;
     overflow: hidden;
