@@ -104,13 +104,21 @@ const renderDisplay = (function () {
         projectDisplay.appendChild(projectTitle);
 
         const editProjectButton = document.createElement("button");
+        editProjectButton.setAttribute("id", "edit");
         editProjectButton.addEventListener("click", () => allowEditProjectTitle(index));
-        editProjectButton.textContent = "Edit Project";
+        editProjectButton.textContent = "Edit Project Title";
+
+        const saveProjectButton = document.createElement("button");
+        saveProjectButton.setAttribute("id", "save");
+        saveProjectButton.addEventListener("click", () => saveProjectTitle(index));
+        saveProjectButton.textContent = "Save Project Title"
+        saveProjectButton.style.display = "none";
         
         const deleteProjectButton = document.createElement("button");
         deleteProjectButton.addEventListener("click", () => removeProject(index));
         deleteProjectButton.textContent = "Delete Project";
 
+        projectDisplay.appendChild(saveProjectButton);
         projectDisplay.appendChild(editProjectButton);
         projectDisplay.appendChild(deleteProjectButton);
 
@@ -151,6 +159,18 @@ const renderDisplay = (function () {
     const allowEditProjectTitle = (index) => {
         const editingProjectTitle = document.querySelector(`#project-${index} > h1`);
         editingProjectTitle.setAttribute("contenteditable", "true");
+        
+        const editButton = document.querySelector(`#project-${index} > #edit`);
+        editButton.style.display = "none";
+
+        const saveButton = document.querySelector(`#project-${index} > #save`);
+        saveButton.style.display = "inline-block";
+    };
+
+    const saveProjectTitle = (index) => {
+        const savedProjectTitle = document.querySelector(`#project-${index} > h1`);
+        savedProjectTitle.setAttribute("contenteditable", "false");
+        changeProjectTitle(savedProjectTitle.textContent, index);
     };
 
     const confirmAddProject = document.getElementById("confirm-add-project");
