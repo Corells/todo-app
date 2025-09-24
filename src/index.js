@@ -96,7 +96,7 @@ const renderDisplay = (function () {
         return table;
     };
 
-    const updateProjectDisplay = (project, index) => {
+    const updateProjectDisplay = (projectList, project, index) => {
         const projectDisplay = document.createElement("div");
         projectDisplay.setAttribute("id", "project-" + index);
         const projectTitle = document.createElement("h1");
@@ -105,8 +105,11 @@ const renderDisplay = (function () {
 
         const editProjectButton = document.createElement("button");
         editProjectButton.textContent = "Edit Project";
+        
         const deleteProjectButton = document.createElement("button");
+        deleteProjectButton.addEventListener("click", () => removeProject(projectList, index));
         deleteProjectButton.textContent = "Delete Project";
+
         projectDisplay.appendChild(editProjectButton);
         projectDisplay.appendChild(deleteProjectButton);
 
@@ -121,7 +124,7 @@ const renderDisplay = (function () {
         display.replaceChildren();
 
         for (let i = 0; i < projectList.length; i++) {
-            display.appendChild(updateProjectDisplay(projectList[i], i));
+            display.appendChild(updateProjectDisplay(projectList, projectList[i], i));
         }
 
         const addProjectButton = document.createElement("button");
@@ -148,16 +151,18 @@ function addProject(projectList, title) {
 }
 
 function removeProject(projectList, index) {
-    projectList.splice(index, 1);
-    renderDisplay.updateProjectListDisplay(projectList);
+    if (window.confirm(`Delete ${projectList[index].title}?`)) {
+        projectList.splice(index, 1);
+        renderDisplay.updateProjectListDisplay(projectList);
+    }
 }
 
 function main() {
     const projectList = [];
+
     addProject(projectList, "Project1");
     addProject(projectList, "Project2");
     addProject(projectList, "Project3");
-    removeProject(projectList, 1);
 
     const date = format(new Date(), "Pp");
     addNewItem(projectList, 0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
