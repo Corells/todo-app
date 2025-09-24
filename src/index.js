@@ -7,7 +7,7 @@ import {format} from "date-fns";
 const renderDisplay = (function () {
     const display = document.querySelector("body");
 
-    const updateTodoItemDisplay = (todoItem, projectIndex, itemIndex) => {
+    const updateTodoItemDisplay = (projectList, todoItem, projectIndex, itemIndex) => {
 
 
         const tableRow = document.createElement("tr");
@@ -41,6 +41,7 @@ const renderDisplay = (function () {
 
         deleteButton.setAttribute("id", `delete-project${projectIndex}-item${itemIndex}`);
         deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteItem(projectList, projectIndex, itemIndex));
 
         actionButtons.appendChild(editButton);
         actionButtons.appendChild(deleteButton);
@@ -55,7 +56,7 @@ const renderDisplay = (function () {
         return tableRow;
     };
 
-    const updateTodoListDisplay = (table, project, index) => {
+    const updateTodoListDisplay = (projectList, table, project, index) => {
         table.replaceChildren();
 
         const tableHeader = document.createElement("thead");
@@ -88,7 +89,7 @@ const renderDisplay = (function () {
         const tableBody = document.createElement("tbody");
 
         for (let i = 0; i < project.todoList.length; i++) {
-            tableBody.appendChild(updateTodoItemDisplay(project.todoList[i], index, i));
+            tableBody.appendChild(updateTodoItemDisplay(projectList, project.todoList[i], index, i));
         }
 
         table.appendChild(tableBody);
@@ -115,7 +116,7 @@ const renderDisplay = (function () {
 
         const table = document.createElement("table");
 
-        projectDisplay.appendChild(updateTodoListDisplay(table, project, index));
+        projectDisplay.appendChild(updateTodoListDisplay(projectList, table, project, index));
 
         return projectDisplay
     };
@@ -137,12 +138,12 @@ const renderDisplay = (function () {
 
 function deleteItem(projectList, projectIndex, itemIndex) {
     projectList[projectIndex].removeItem(itemIndex);
-    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+    renderDisplay.updateTodoListDisplay(projectList, document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
 }
 
 function addNewItem(projectList, projectIndex, title, description, date, priority, tag) {
     projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
-    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+    renderDisplay.updateTodoListDisplay(projectList, document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
 }
 
 function addProject(projectList, title) {
