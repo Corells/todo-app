@@ -104,6 +104,7 @@ const renderDisplay = (function () {
         projectDisplay.appendChild(projectTitle);
 
         const editProjectButton = document.createElement("button");
+        editProjectButton.addEventListener("click", () => allowEditProjectTitle(index));
         editProjectButton.textContent = "Edit Project";
         
         const deleteProjectButton = document.createElement("button");
@@ -138,17 +139,22 @@ const renderDisplay = (function () {
     };
 
     // TODO: Reset dialog on cancel as well
-    const confirmProjectDialog = () => {
-        const newProjectTitle = document.getElementById("new-project-title").value;
-        if (newProjectTitle)
-            addProject(newProjectTitle);
+    const confirmAddProjectDialog = () => {
+        const projectTitle = document.getElementById("project-title").value;
+        if (projectTitle)
+            addProject(projectTitle);
 
         const projectForm = document.getElementById("new-project-form");
         projectForm.reset();
     };
 
-    const confirmProject = document.getElementById("confirm-project");
-    confirmProject.addEventListener("click", () => confirmProjectDialog());
+    const allowEditProjectTitle = (index) => {
+        const editingProjectTitle = document.querySelector(`#project-${index} > h1`);
+        editingProjectTitle.setAttribute("contenteditable", "true");
+    };
+
+    const confirmAddProject = document.getElementById("confirm-add-project");
+    confirmAddProject.addEventListener("click", () => confirmAddProjectDialog());
 
     return {updateProjectListDisplay, updateTodoListDisplay};
 })();
@@ -165,7 +171,12 @@ function addNewItem(projectIndex, title, description, date, priority, tag) {
 
 function addProject(title) {
     projectList.push(new Project(title));
-    renderDisplay.updateProjectListDisplay(projectList);
+    renderDisplay.updateProjectListDisplay();
+}
+
+function changeProjectTitle(newTitle, projectIndex) {
+    projectList[projectIndex].title = newTitle;
+    renderDisplay.updateProjectListDisplay();
 }
 
 function removeProject(index) {
