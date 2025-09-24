@@ -5,11 +5,10 @@ import Priorities from "./Priorities";
 import {format} from "date-fns";
 
 const renderDisplay = (function () {
-    const display = document.querySelector("body");
+    const display = document.querySelector("body > div");
+    const addProjectDialog = document.getElementById("add-project-dialog");
 
-    const updateTodoItemDisplay = (projectList, todoItem, projectIndex, itemIndex) => {
-
-
+    const updateTodoItemDisplay = (todoItem, projectIndex, itemIndex) => {
         const tableRow = document.createElement("tr");
 
         const itemTitle = document.createElement("td");
@@ -41,7 +40,7 @@ const renderDisplay = (function () {
 
         deleteButton.setAttribute("id", `delete-project${projectIndex}-item${itemIndex}`);
         deleteButton.textContent = "Delete";
-        deleteButton.addEventListener("click", () => deleteItem(projectList, projectIndex, itemIndex));
+        deleteButton.addEventListener("click", () => deleteItem(projectIndex, itemIndex));
 
         actionButtons.appendChild(editButton);
         actionButtons.appendChild(deleteButton);
@@ -56,7 +55,7 @@ const renderDisplay = (function () {
         return tableRow;
     };
 
-    const updateTodoListDisplay = (projectList, table, project, index) => {
+    const updateTodoListDisplay = (table, project, index) => {
         table.replaceChildren();
 
         const tableHeader = document.createElement("thead");
@@ -89,7 +88,7 @@ const renderDisplay = (function () {
         const tableBody = document.createElement("tbody");
 
         for (let i = 0; i < project.todoList.length; i++) {
-            tableBody.appendChild(updateTodoItemDisplay(projectList, project.todoList[i], index, i));
+            tableBody.appendChild(updateTodoItemDisplay(project.todoList[i], index, i));
         }
 
         table.appendChild(tableBody);
@@ -97,7 +96,7 @@ const renderDisplay = (function () {
         return table;
     };
 
-    const updateProjectDisplay = (projectList, project, index) => {
+    const updateProjectDisplay = (project, index) => {
         const projectDisplay = document.createElement("div");
         projectDisplay.setAttribute("id", "project-" + index);
         const projectTitle = document.createElement("h1");
@@ -108,7 +107,7 @@ const renderDisplay = (function () {
         editProjectButton.textContent = "Edit Project";
         
         const deleteProjectButton = document.createElement("button");
-        deleteProjectButton.addEventListener("click", () => removeProject(projectList, index));
+        deleteProjectButton.addEventListener("click", () => removeProject(index));
         deleteProjectButton.textContent = "Delete Project";
 
         projectDisplay.appendChild(editProjectButton);
@@ -116,42 +115,60 @@ const renderDisplay = (function () {
 
         const table = document.createElement("table");
 
-        projectDisplay.appendChild(updateTodoListDisplay(projectList, table, project, index));
+        projectDisplay.appendChild(updateTodoListDisplay(table, project, index));
 
         return projectDisplay
     };
 
-    const updateProjectListDisplay = (projectList) => {
+    const updateProjectListDisplay = () => {
         display.replaceChildren();
 
         for (let i = 0; i < projectList.length; i++) {
-            display.appendChild(updateProjectDisplay(projectList, projectList[i], i));
+            display.appendChild(updateProjectDisplay(projectList[i], i));
         }
 
         const addProjectButton = document.createElement("button");
+        addProjectButton.addEventListener("click", () => showAddProjectDialog());
         addProjectButton.textContent = "Add Project"
         display.appendChild(addProjectButton);
     };
 
+    const showAddProjectDialog = () => {
+        addProjectDialog.showModal();
+    };
+
+    // TODO: Reset dialog on cancel as well
+    const confirmProjectDialog = () => {
+        const newProjectTitle = document.getElementById("new-project-title").value;
+        if (newProjectTitle)
+            addProject(newProjectTitle);
+
+        const projectForm = document.getElementById("new-project-form");
+        projectForm.reset();
+    };
+
+    const confirmProject = document.getElementById("confirm-project");
+    confirmProject.addEventListener("click", () => confirmProjectDialog());
+
     return {updateProjectListDisplay, updateTodoListDisplay};
 })();
 
-function deleteItem(projectList, projectIndex, itemIndex) {
+function deleteItem(projectIndex, itemIndex) {
     projectList[projectIndex].removeItem(itemIndex);
-    renderDisplay.updateTodoListDisplay(projectList, document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
 }
 
-function addNewItem(projectList, projectIndex, title, description, date, priority, tag) {
+function addNewItem(projectIndex, title, description, date, priority, tag) {
     projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
-    renderDisplay.updateTodoListDisplay(projectList, document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
 }
 
-function addProject(projectList, title) {
+function addProject(title) {
     projectList.push(new Project(title));
     renderDisplay.updateProjectListDisplay(projectList);
 }
 
-function removeProject(projectList, index) {
+function removeProject(index) {
     if (window.confirm(`Delete ${projectList[index].title}?`)) {
         projectList.splice(index, 1);
         renderDisplay.updateProjectListDisplay(projectList);
@@ -159,24 +176,22 @@ function removeProject(projectList, index) {
 }
 
 function main() {
-    const projectList = [];
-
-    addProject(projectList, "Project1");
-    addProject(projectList, "Project2");
-    addProject(projectList, "Project3");
+    addProject("Project1");
+    addProject("Project2");
+    addProject("Project3");
 
     const date = format(new Date(), "Pp");
-    addNewItem(projectList, 0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(projectList, 0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(projectList, 0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(projectList, 1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(projectList, 1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(0, "Item1", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
+    addNewItem(1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
 
-    deleteItem(projectList, 0, 1);
-    deleteItem(projectList, 1, 0);
+    deleteItem(0, 1);
+    deleteItem(1, 0);
 
     console.log(projectList);
-    
 };
 
+const projectList = [];
 main();
