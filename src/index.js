@@ -166,7 +166,7 @@ const renderDisplay = (function () {
         const itemTag = document.getElementById("item-tag").value;
 
         if (itemTitle && itemDescription && itemDueDate && itemPriority && itemTag)
-            addNewItem(parseInt(addItemDialog.id.at(-1)), itemTitle, itemDescription, itemDueDate, itemPriority, itemTag);
+            addNewItem(parseInt(addItemDialog.id.at(-1)), itemTitle, itemDescription, itemDueDate, Priorities[itemPriority], itemTag);
 
         const itemForm = document.getElementById("new-item-form");
         itemForm.reset();
