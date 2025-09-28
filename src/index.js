@@ -7,6 +7,7 @@ import {format} from "date-fns";
 const renderDisplay = (function () {
     const display = document.querySelector("body > div");
     const addProjectDialog = document.getElementById("add-project-dialog");
+    const addItemDialog = document.getElementById("add-item-dialog");
 
     const updateTodoItemDisplay = (todoItem, projectIndex, itemIndex) => {
         const tableRow = document.createElement("tr");
@@ -124,6 +125,7 @@ const renderDisplay = (function () {
         deleteProjectButton.textContent = "Delete Project";
 
         const addItemButton = document.createElement("button");
+        addItemButton.addEventListener("click", () => showAddItemDialog());
         addItemButton.textContent = "Add Item";
 
         projectDisplay.appendChild(saveProjectButton);
@@ -149,6 +151,10 @@ const renderDisplay = (function () {
         addProjectButton.addEventListener("click", () => showAddProjectDialog());
         addProjectButton.textContent = "Add Project"
         display.appendChild(addProjectButton);
+    };
+
+    const showAddItemDialog = () => {
+        addItemDialog.showModal();
     };
 
     const showAddProjectDialog = () => {

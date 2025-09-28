@@ -14,8 +14,25 @@
         <dialog id="add-project-dialog" class="dialog-box">
             <h1>Add Project</h1>
             <form id="new-project-form" method="dialog">
-                <input type="text", placeholder="Project Title", id="project-title", name="project-title">
+                <input type="text" placeholder="Project Title" id="project-title" name="project-title">
                 <button type="submit" id="confirm-add-project" value="true">Confirm</button>
+                <button id="cancel" value="false">Cancel</button>
+            </form>
+        </dialog>
+
+        <dialog id="add-item-dialog" class="dialog-box">
+            <h1>Add Item</h1>
+            <form id="new-item-form" method="dialog">
+                <input type="text" placeholder="Item Title" id="item-title" name="item-title">
+                <input type="text" placeholder="Description" id="item-description" name="item-description">
+                <input type="date" placeholder="Due Date" id="item-due-date" name="item-due-date">
+                <select name="item-priority" id="item-priority">
+                    <option value="HIGH">HIGH</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="LOW">LOW</option>
+                </select>
+                <input type="text" placeholder="Tag" id="item-tag" name="item-tag">
+                <button type="submit" id="confirm-add-item" value="true">Confirm</button>
                 <button id="cancel" value="false">Cancel</button>
             </form>
         </dialog>
