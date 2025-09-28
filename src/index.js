@@ -125,7 +125,7 @@ const renderDisplay = (function () {
         deleteProjectButton.textContent = "Delete Project";
 
         const addItemButton = document.createElement("button");
-        addItemButton.addEventListener("click", () => showAddItemDialog());
+        addItemButton.addEventListener("click", () => showAddItemDialog(index));
         addItemButton.textContent = "Add Item";
 
         projectDisplay.appendChild(saveProjectButton);
@@ -153,8 +153,25 @@ const renderDisplay = (function () {
         display.appendChild(addProjectButton);
     };
 
-    const showAddItemDialog = () => {
+    const showAddItemDialog = (projectIndex) => {
+        addItemDialog.id += projectIndex;
         addItemDialog.showModal();
+    };
+
+    const confirmAddItemDialog = () => {
+        const itemTitle = document.getElementById("item-title").value;
+        const itemDescription = document.getElementById("item-description").value;
+        const itemDueDate = document.getElementById("item-due-date").value;
+        const itemPriority = document.getElementById("item-priority").value;
+        const itemTag = document.getElementById("item-tag").value;
+
+        if (itemTitle && itemDescription && itemDueDate && itemPriority && itemTag)
+            addNewItem(parseInt(addItemDialog.id.at(-1)), itemTitle, itemDescription, itemDueDate, itemPriority, itemTag);
+
+        const itemForm = document.getElementById("new-item-form");
+        itemForm.reset();
+
+        addItemDialog.id = "add-item-dialog";
     };
 
     const showAddProjectDialog = () => {
@@ -199,6 +216,8 @@ const renderDisplay = (function () {
 
     const confirmAddProject = document.getElementById("confirm-add-project");
     confirmAddProject.addEventListener("click", () => confirmAddProjectDialog());
+    const confirmAddItem = document.getElementById("confirm-add-item");
+    confirmAddItem.addEventListener("click", () => confirmAddItemDialog());
 
     return {updateProjectListDisplay, updateTodoListDisplay};
 })();
