@@ -123,9 +123,13 @@ const renderDisplay = (function () {
         deleteProjectButton.addEventListener("click", () => removeProject(index));
         deleteProjectButton.textContent = "Delete Project";
 
+        const addItemButton = document.createElement("button");
+        addItemButton.textContent = "Add Item";
+
         projectDisplay.appendChild(saveProjectButton);
         projectDisplay.appendChild(editProjectButton);
         projectDisplay.appendChild(deleteProjectButton);
+        projectDisplay.appendChild(addItemButton);
 
         const table = document.createElement("table");
 
