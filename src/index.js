@@ -143,10 +143,27 @@ const renderDisplay = (function () {
         addItemButton.addEventListener("click", () => showAddItemDialog(index));
         addItemButton.textContent = "Add Item";
 
+        const sortItemsSelect = document.createElement("select");
+        const sortByTitle = document.createElement("option");
+        sortByTitle.textContent = "Title";
+        const sortByDueDate = document.createElement("option");
+        sortByDueDate.textContent = "Due Date";
+        const sortByPriority = document.createElement("option");
+        sortByPriority.textContent = "Priority";
+        const sortByTag = document.createElement("option");
+        sortByTag.textContent = "Tag"
+
+        sortItemsSelect.appendChild(sortByTitle);
+        sortItemsSelect.appendChild(sortByDueDate);
+        sortItemsSelect.appendChild(sortByPriority);
+        sortItemsSelect.appendChild(sortByTag);
+        sortItemsSelect.addEventListener("change", () => sortItems(sortItemsSelect.value, index));
+
         projectDisplay.appendChild(saveProjectButton);
         projectDisplay.appendChild(editProjectButton);
         projectDisplay.appendChild(deleteProjectButton);
         projectDisplay.appendChild(addItemButton);
+        projectDisplay.appendChild(sortItemsSelect);
 
         const table = document.createElement("table");
 
@@ -315,6 +332,31 @@ const renderDisplay = (function () {
 
 function changeItem(projectIndex, itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag) {
     projectList[projectIndex].editItem(itemIndex, newTitle, newDescription, format(new Date(newDueDate), "Pp"), Priorities[newPriority], newTag);
+    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+}
+
+function sortItems(sortType, projectIndex) {
+    switch (sortType) {
+        case "Title":
+            projectList[projectIndex].sortByTitle();
+            break;
+
+        case "Due Date":
+            projectList[projectIndex].sortByDueDate();
+            break;
+
+        case "Priority":
+            projectList[projectIndex].sortByPriority();
+            break;
+
+        case "Tag":
+            projectList[projectIndex].sortByTag();
+            break;
+    
+        default:
+            break;
+    }
+
     renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
 }
 
