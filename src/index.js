@@ -18,10 +18,11 @@ const renderDisplay = (function () {
         const itemPriority = document.createElement("td");
         const itemTag = document.createElement("td");
         const actionButtons = document.createElement("td");
-        const viewButton = document.createElement("button");
+        const editButton = document.createElement("button");
+        const saveButton = document.createElement("button");
         const deleteButton = document.createElement("button");
 
-        tableRow.setAttribute("id", `project`);
+        tableRow.setAttribute("id", `project${projectIndex}-item${itemIndex}`);
 
         itemTitle.textContent = todoItem.title;
         itemTitle.setAttribute("id", `title`);
@@ -48,15 +49,21 @@ const renderDisplay = (function () {
         itemTag.style.overflow = "hidden";
         itemTag.style.overflow = "nowrap";
 
-        viewButton.setAttribute("id", `edit-project${projectIndex}-item${itemIndex}`);
-        viewButton.textContent = "View";
-        viewButton.addEventListener("click", () => expandOrCollapseTodoItem(tableRow));
+        editButton.setAttribute("id", "edit");
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => expandTodoItem(tableRow));
+
+        saveButton.setAttribute("id", "save");
+        saveButton.style.display = "none";
+        saveButton.textContent = "Save";
+        saveButton.addEventListener("click", () => collapseTodoItem(projectIndex, itemIndex, tableRow));
 
         deleteButton.setAttribute("id", `delete-project${projectIndex}-item${itemIndex}`);
         deleteButton.textContent = "Delete";
         deleteButton.addEventListener("click", () => deleteItem(projectIndex, itemIndex));
 
-        actionButtons.appendChild(viewButton);
+        actionButtons.appendChild(editButton);
+        actionButtons.appendChild(saveButton);
         actionButtons.appendChild(deleteButton);
 
         tableRow.appendChild(itemTitle);
@@ -213,73 +220,89 @@ const renderDisplay = (function () {
         changeProjectTitle(savedProjectTitle.textContent, index);
     };
 
-    const expandOrCollapseTodoItem = (tableRow) => {
+    const expandTodoItem = (tableRow) => {
+        const editButton = tableRow.querySelector("#edit");
+        editButton.style.display = "none";
+
+        const saveButton = tableRow.querySelector("#save");
+        saveButton.style.display = "inline-block";
+
+        const cells = tableRow.children;
+
+        for (const cell of cells) {
+            if (cell.firstChild.nodeName === "BUTTON")
+                continue
+
+            cell.style.overflow = "visible";
+            cell.style.whiteSpace = "wrap";
+
+            if (cell.id === "priority") {
+                const prioritySelection = document.createElement("select");
+
+                const HIGH = document.createElement("option");
+                HIGH.textContent = "HIGH";
+                HIGH.value = "HIGH";
+
+                const MEDIUM = document.createElement("option");
+                MEDIUM.textContent = "MEDIUM";
+                MEDIUM.value = "MEDIUM";
+
+                const LOW = document.createElement("option");
+                LOW.textContent = "LOW";
+                LOW.value = "LOW";
+
+                prioritySelection.appendChild(HIGH);
+                prioritySelection.appendChild(MEDIUM);
+                prioritySelection.appendChild(LOW);
+
+                cell.textContent = "";
+                cell.appendChild(prioritySelection);
+            }
+
+            else {
+                const cellText = document.createElement("input");
+
+                if (cell.id === "due-date") {
+                    cellText.setAttribute("type", "datetime-local");
+                    cellText.setAttribute("value", cell.textContent);
+                }
+                    
+                else {
+                    cellText.setAttribute("type", "text");
+                    cellText.setAttribute("value", cell.textContent);
+                }
+                
+                cell.textContent = "";
+                cell.appendChild(cellText);
+            }
+        }
+    };
+
+    const collapseTodoItem = (projectIndex, itemIndex, tableRow) => {
         const cells = tableRow.children;
 
         for (const cell of cells) {
             if (cell.firstChild.nodeName === "BUTTON")
                 continue;
 
-            cell.style.overflow = cell.style.overflow === "hidden" ? "visible" : "hidden";
-            cell.style.whiteSpace = cell.style.whiteSpace === "nowrap" ? "wrap" : "nowrap";
-
-            if (cell.style.overflow === "visible") {
-                if (cell.id === "priority") {
-                    const prioritySelection = document.createElement("select");
-
-                    const HIGH = document.createElement("option");
-                    HIGH.textContent = "HIGH";
-                    HIGH.value = "HIGH";
-
-                    const MEDIUM = document.createElement("option");
-                    MEDIUM.textContent = "MEDIUM";
-                    MEDIUM.value = "MEDIUM";
-
-                    const LOW = document.createElement("option");
-                    LOW.textContent = "LOW";
-                    LOW.value = "LOW";
-
-                    prioritySelection.appendChild(HIGH);
-                    prioritySelection.appendChild(MEDIUM);
-                    prioritySelection.appendChild(LOW);
-
-                    cell.textContent = "";
-                    cell.appendChild(prioritySelection);
-                }
-
-                else {
-                    const cellText = document.createElement("input");
-
-                    if (cell.id === "due-date") {
-                        cellText.setAttribute("type", "datetime-local");
-                        cellText.setAttribute("value", cell.textContent);
-                    }
-                        
-                    else {
-                        cellText.setAttribute("type", "text");
-                        cellText.setAttribute("value", cell.textContent);
-                    }
-                    
-                    cell.textContent = "";
-                    cell.appendChild(cellText);
-                }
-            }
+            cell.style.overflow = "hidden";
+            cell.style.whiteSpace = "nowrap";
             
-            else {
-                const cellText = cell.firstChild;
-                // TODO: Make it so time does not reset
-                if (cell.id === "due-date") {
-                    if (!cellText.value)
-                        cell.textContent = String(format(new Date(), "Pp"));
-                    else
-                        cell.textContent = format(cellText.value, "Pp");
-                }
-                    
+            const cellText = cell.firstChild;
+            // TODO: Make it so time does not reset
+            if (cell.id === "due-date") {
+                if (!cellText.value)
+                    cell.textContent = String(format(new Date(), "Pp"));
                 else
-                    cell.textContent = cellText.value;
-                cellText.remove();
+                    cell.textContent = format(cellText.value, "Pp");
             }
+                
+            else
+                cell.textContent = cellText.value;
+            cellText.remove();
         }
+
+        changeItem(projectIndex, itemIndex, cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent);
     };
 
     const confirmAddProject = document.getElementById("confirm-add-project");
@@ -291,7 +314,7 @@ const renderDisplay = (function () {
 })();
 
 function changeItem(projectIndex, itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag) {
-    projectList[projectIndex].editItem(itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag);
+    projectList[projectIndex].editItem(itemIndex, newTitle, newDescription, format(new Date(newDueDate), "Pp"), Priorities[newPriority], newTag);
     renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
 }
 
