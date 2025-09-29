@@ -330,11 +330,6 @@ const renderDisplay = (function () {
     return {updateProjectListDisplay, updateTodoListDisplay};
 })();
 
-function changeItem(projectIndex, itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag) {
-    projectList[projectIndex].editItem(itemIndex, newTitle, newDescription, format(new Date(newDueDate), "Pp"), Priorities[newPriority], newTag);
-    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
-}
-
 function sortItems(sortType, projectIndex) {
     switch (sortType) {
         case "Title":
@@ -360,14 +355,19 @@ function sortItems(sortType, projectIndex) {
     renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
 }
 
+function changeItem(projectIndex, itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag) {
+    projectList[projectIndex].editItem(itemIndex, newTitle, newDescription, format(new Date(newDueDate), "Pp"), Priorities[newPriority], newTag);
+    sortItems(document.querySelector(`#project-${projectIndex} > select`).value, projectIndex);
+}
+
 function deleteItem(projectIndex, itemIndex) {
     projectList[projectIndex].removeItem(itemIndex);
-    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+    sortItems(document.querySelector(`#project-${projectIndex} > select`).value, projectIndex);
 }
 
 function addNewItem(projectIndex, title, description, date, priority, tag) {
     projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
-    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+    sortItems(document.querySelector(`#project-${projectIndex} > select`).value, projectIndex);
 }
 
 function addProject(title) {
