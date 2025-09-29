@@ -169,7 +169,7 @@ const renderDisplay = (function () {
     const confirmAddItemDialog = () => {
         const itemTitle = document.getElementById("item-title").value;
         const itemDescription = document.getElementById("item-description").value;
-        const itemDueDate = document.getElementById("item-due-date").value;
+        const itemDueDate = format(document.getElementById("item-due-date").value, "Pp");
         const itemPriority = document.getElementById("item-priority").value;
         const itemTag = document.getElementById("item-tag").value;
 
@@ -250,12 +250,16 @@ const renderDisplay = (function () {
                 else {
                     const cellText = document.createElement("input");
 
-                    if (cell.id === "due-date") 
-                        cellText.setAttribute("type", "date");
-                    else
+                    if (cell.id === "due-date") {
+                        cellText.setAttribute("type", "datetime-local");
+                        cellText.setAttribute("value", cell.textContent);
+                    }
+                        
+                    else {
                         cellText.setAttribute("type", "text");
-
-                    cellText.setAttribute("value", cell.textContent);
+                        cellText.setAttribute("value", cell.textContent);
+                    }
+                    
                     cell.textContent = "";
                     cell.appendChild(cellText);
                 }
@@ -263,7 +267,16 @@ const renderDisplay = (function () {
             
             else {
                 const cellText = cell.firstChild;
-                cell.textContent = cellText.value;
+                // TODO: Make it so time does not reset
+                if (cell.id === "due-date") {
+                    if (!cellText.value)
+                        cell.textContent = String(format(new Date(), "Pp"));
+                    else
+                        cell.textContent = format(cellText.value, "Pp");
+                }
+                    
+                else
+                    cell.textContent = cellText.value;
                 cellText.remove();
             }
         }
