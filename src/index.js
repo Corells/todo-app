@@ -25,18 +25,28 @@ const renderDisplay = (function () {
 
         itemTitle.textContent = todoItem.title;
         itemTitle.setAttribute("id", `title-project${projectIndex}-item${itemIndex}`);
+        itemTitle.style.overflow = "hidden";
+        itemTitle.style.whiteSpace = "nowrap";
 
         itemDescription.textContent = todoItem.description;
         itemDescription.setAttribute("id", `description-project${projectIndex}-item${itemIndex}`);
+        itemDescription.style.overflow = "hidden";
+        itemDescription.style.whiteSpace = "nowrap";
 
         itemDueDate.textContent = todoItem.dueDate;
         itemDueDate.setAttribute("id", `due-date-project${projectIndex}-item${itemIndex}`);
+        itemDueDate.style.overflow = "hidden";
+        itemDueDate.style.whiteSpace = "nowrap";
 
         itemPriority.textContent = todoItem.priority.name;
         itemPriority.setAttribute("id", `priority-project${projectIndex}-item${itemIndex}`);
+        itemPriority.style.overflow = "hidden";
+        itemPriority.style.overflow = "nowrap";
 
         itemTag.textContent = todoItem.tag;
         itemTag.setAttribute("id", `tag-project${projectIndex}-item${itemIndex}`);
+        itemTag.style.overflow = "hidden";
+        itemTag.style.overflow = "nowrap";
 
         viewButton.setAttribute("id", `edit-project${projectIndex}-item${itemIndex}`);
         viewButton.textContent = "View";
@@ -55,8 +65,6 @@ const renderDisplay = (function () {
         tableRow.appendChild(itemPriority);
         tableRow.appendChild(itemTag);
         tableRow.appendChild(actionButtons);
-
-        expandOrCollapseTodoItem(tableRow); // Needs to be called to initialize overflow styles
 
         return tableRow;
     };
@@ -209,8 +217,25 @@ const renderDisplay = (function () {
         const cells = tableRow.children;
 
         for (const cell of cells) {
+            if (cell.firstChild.nodeName === "BUTTON")
+                continue;
+
             cell.style.overflow = cell.style.overflow === "hidden" ? "visible" : "hidden";
             cell.style.whiteSpace = cell.style.whiteSpace === "nowrap" ? "wrap" : "nowrap";
+
+            if (cell.style.overflow === "visible") {
+                const cellText = document.createElement("input");
+                cellText.setAttribute("type", "text");
+                cellText.setAttribute("value", cell.textContent);
+                cell.textContent = "";
+                cell.appendChild(cellText);
+            }
+            
+            else {
+                const cellText = cell.firstChild;
+                cell.textContent = cellText.value;
+                cellText.remove();
+            }
         }
     };
 
