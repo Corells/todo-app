@@ -20,6 +20,14 @@ class Project {
         this.#todoList.push(todoItem);
     }
 
+    editItem(index, newTitle, newDescription, newDueDate, newPriority, newTag) {
+        this.#todoList[index].title = newTitle;
+        this.#todoList[index].description = newDescription;
+        this.#todoList[index].dueDate = newDueDate;
+        this.#todoList[index].priority = newPriority;
+        this.#todoList[index].tag = newTag;
+    }
+
     /**
      * @param {number} index
      */

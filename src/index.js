@@ -290,6 +290,11 @@ const renderDisplay = (function () {
     return {updateProjectListDisplay, updateTodoListDisplay};
 })();
 
+function changeItem(projectIndex, itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag) {
+    projectList[projectIndex].editItem(itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag);
+    renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
+}
+
 function deleteItem(projectIndex, itemIndex) {
     projectList[projectIndex].removeItem(itemIndex);
     renderDisplay.updateTodoListDisplay(document.querySelector(`#project-${projectIndex} table`), projectList[projectIndex], projectIndex);
