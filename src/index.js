@@ -21,30 +21,30 @@ const renderDisplay = (function () {
         const viewButton = document.createElement("button");
         const deleteButton = document.createElement("button");
 
-        tableRow.setAttribute("id", `project${projectIndex}-item${itemIndex}`);
+        tableRow.setAttribute("id", `project`);
 
         itemTitle.textContent = todoItem.title;
-        itemTitle.setAttribute("id", `title-project${projectIndex}-item${itemIndex}`);
+        itemTitle.setAttribute("id", `title`);
         itemTitle.style.overflow = "hidden";
         itemTitle.style.whiteSpace = "nowrap";
 
         itemDescription.textContent = todoItem.description;
-        itemDescription.setAttribute("id", `description-project${projectIndex}-item${itemIndex}`);
+        itemDescription.setAttribute("id", `description`);
         itemDescription.style.overflow = "hidden";
         itemDescription.style.whiteSpace = "nowrap";
 
         itemDueDate.textContent = todoItem.dueDate;
-        itemDueDate.setAttribute("id", `due-date-project${projectIndex}-item${itemIndex}`);
+        itemDueDate.setAttribute("id", `due-date`);
         itemDueDate.style.overflow = "hidden";
         itemDueDate.style.whiteSpace = "nowrap";
 
         itemPriority.textContent = todoItem.priority.name;
-        itemPriority.setAttribute("id", `priority-project${projectIndex}-item${itemIndex}`);
+        itemPriority.setAttribute("id", `priority`);
         itemPriority.style.overflow = "hidden";
         itemPriority.style.overflow = "nowrap";
 
         itemTag.textContent = todoItem.tag;
-        itemTag.setAttribute("id", `tag-project${projectIndex}-item${itemIndex}`);
+        itemTag.setAttribute("id", `tag`);
         itemTag.style.overflow = "hidden";
         itemTag.style.overflow = "nowrap";
 
@@ -224,11 +224,41 @@ const renderDisplay = (function () {
             cell.style.whiteSpace = cell.style.whiteSpace === "nowrap" ? "wrap" : "nowrap";
 
             if (cell.style.overflow === "visible") {
-                const cellText = document.createElement("input");
-                cellText.setAttribute("type", "text");
-                cellText.setAttribute("value", cell.textContent);
-                cell.textContent = "";
-                cell.appendChild(cellText);
+                if (cell.id === "priority") {
+                    const prioritySelection = document.createElement("select");
+
+                    const HIGH = document.createElement("option");
+                    HIGH.textContent = "HIGH";
+                    HIGH.value = "HIGH";
+
+                    const MEDIUM = document.createElement("option");
+                    MEDIUM.textContent = "MEDIUM";
+                    MEDIUM.value = "MEDIUM";
+
+                    const LOW = document.createElement("option");
+                    LOW.textContent = "LOW";
+                    LOW.value = "LOW";
+
+                    prioritySelection.appendChild(HIGH);
+                    prioritySelection.appendChild(MEDIUM);
+                    prioritySelection.appendChild(LOW);
+
+                    cell.textContent = "";
+                    cell.appendChild(prioritySelection);
+                }
+
+                else {
+                    const cellText = document.createElement("input");
+
+                    if (cell.id === "due-date") 
+                        cellText.setAttribute("type", "date");
+                    else
+                        cellText.setAttribute("type", "text");
+
+                    cellText.setAttribute("value", cell.textContent);
+                    cell.textContent = "";
+                    cell.appendChild(cellText);
+                }
             }
             
             else {
