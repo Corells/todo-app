@@ -27,28 +27,18 @@ const renderDisplay = (function () {
 
         itemTitle.textContent = todoItem.title;
         itemTitle.setAttribute("id", `title`);
-        itemTitle.style.overflow = "hidden";
-        itemTitle.style.whiteSpace = "nowrap";
 
         itemDescription.textContent = todoItem.description;
         itemDescription.setAttribute("id", `description`);
-        itemDescription.style.overflow = "hidden";
-        itemDescription.style.whiteSpace = "nowrap";
 
         itemDueDate.textContent = todoItem.dueDate;
         itemDueDate.setAttribute("id", `due-date`);
-        itemDueDate.style.overflow = "hidden";
-        itemDueDate.style.whiteSpace = "nowrap";
 
         itemPriority.textContent = todoItem.priority.name;
         itemPriority.setAttribute("id", `priority`);
-        itemPriority.style.overflow = "hidden";
-        itemPriority.style.overflow = "nowrap";
 
         itemTag.textContent = todoItem.tag;
         itemTag.setAttribute("id", `tag`);
-        itemTag.style.overflow = "hidden";
-        itemTag.style.overflow = "nowrap";
 
         editButton.setAttribute("id", "edit");
         editButton.textContent = "Edit";
@@ -252,9 +242,6 @@ const renderDisplay = (function () {
             if (cell.firstChild.nodeName === "BUTTON")
                 continue
 
-            cell.style.overflow = "visible";
-            cell.style.whiteSpace = "wrap";
-
             if (cell.id === "priority") {
                 const prioritySelection = document.createElement("select");
 
@@ -310,9 +297,6 @@ const renderDisplay = (function () {
         for (const cell of cells) {
             if (cell.firstChild.nodeName === "BUTTON")
                 continue;
-
-            cell.style.overflow = "hidden";
-            cell.style.whiteSpace = "nowrap";
             
             const cellText = cell.firstChild;
             // TODO: Make it so time does not reset

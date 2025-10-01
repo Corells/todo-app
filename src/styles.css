@@ -86,9 +86,6 @@ td {
     vertical-align: top;
     text-align: center;
     width: 30px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 td button {
