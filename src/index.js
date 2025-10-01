@@ -23,6 +23,7 @@ const renderDisplay = (function () {
         const deleteButton = document.createElement("button");
 
         tableRow.setAttribute("id", `project${projectIndex}-item${itemIndex}`);
+        tableRow.style.backgroundColor = todoItem.priority.color;
 
         itemTitle.textContent = todoItem.title;
         itemTitle.setAttribute("id", `title`);
