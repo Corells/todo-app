@@ -278,6 +278,13 @@ const renderDisplay = (function () {
                 cell.appendChild(prioritySelection);
             }
 
+            else if (cell.id === "description"){
+                const descText = document.createElement("textarea");
+                descText.textContent = cell.textContent;
+                cell.textContent = "";
+                cell.appendChild(descText);
+            }
+
             else {
                 const cellText = document.createElement("input");
 

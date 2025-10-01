@@ -68,7 +68,7 @@ button, select{
 
 table {
     table-layout: fixed;
-    width: 1000px;
+    width: 100%;
     border-spacing: 0 5px;
 }
 
@@ -97,4 +97,9 @@ td button {
     border-radius: 10px;
     font-weight: bold;
     cursor: pointer;
+}
+
+textarea {
+    field-sizing: content;
+    resize: none;
 }
