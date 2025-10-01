@@ -5,7 +5,7 @@ import Priorities from "./Priorities";
 import {format} from "date-fns";
 
 const renderDisplay = (function () {
-    const display = document.querySelector("body > div");
+    const display = document.querySelector(".projects");
     const addProjectDialog = document.getElementById("add-project-dialog");
     const addItemDialog = document.getElementById("add-item-dialog");
 
