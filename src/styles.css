@@ -66,3 +66,13 @@ td {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+td button {
+    background-color: black;
+    color: white;
+    border: none;
+    height: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
