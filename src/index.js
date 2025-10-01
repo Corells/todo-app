@@ -120,9 +120,13 @@ const renderDisplay = (function () {
     const updateProjectDisplay = (project, index) => {
         const projectDisplay = document.createElement("div");
         projectDisplay.setAttribute("id", "project-" + index);
+
+        const projectHeader = document.createElement("div");
+        projectHeader.setAttribute("class", "project-header");
+
         const projectTitle = document.createElement("h1");
         projectTitle.textContent = project.title;
-        projectDisplay.appendChild(projectTitle);
+        projectHeader.appendChild(projectTitle);
 
         const editProjectButton = document.createElement("button");
         editProjectButton.setAttribute("id", "edit");
@@ -159,11 +163,13 @@ const renderDisplay = (function () {
         sortItemsSelect.appendChild(sortByTag);
         sortItemsSelect.addEventListener("change", () => sortItems(sortItemsSelect.value, index));
 
-        projectDisplay.appendChild(saveProjectButton);
-        projectDisplay.appendChild(editProjectButton);
-        projectDisplay.appendChild(deleteProjectButton);
-        projectDisplay.appendChild(addItemButton);
-        projectDisplay.appendChild(sortItemsSelect);
+        projectHeader.appendChild(saveProjectButton);
+        projectHeader.appendChild(editProjectButton);
+        projectHeader.appendChild(deleteProjectButton);
+        projectHeader.appendChild(addItemButton);
+        projectHeader.appendChild(sortItemsSelect);
+
+        projectDisplay.appendChild(projectHeader);
 
         const table = document.createElement("table");
 
@@ -221,18 +227,18 @@ const renderDisplay = (function () {
     };
 
     const allowEditProjectTitle = (index) => {
-        const editingProjectTitle = document.querySelector(`#project-${index} > h1`);
+        const editingProjectTitle = document.querySelector(`#project-${index} .project-header h1`);
         editingProjectTitle.setAttribute("contenteditable", "true");
         
-        const editButton = document.querySelector(`#project-${index} > #edit`);
+        const editButton = document.querySelector(`#project-${index} .project-header #edit`);
         editButton.style.display = "none";
 
-        const saveButton = document.querySelector(`#project-${index} > #save`);
+        const saveButton = document.querySelector(`#project-${index} .project-header #save`);
         saveButton.style.display = "inline-block";
     };
 
     const saveProjectTitle = (index) => {
-        const savedProjectTitle = document.querySelector(`#project-${index} > h1`);
+        const savedProjectTitle = document.querySelector(`#project-${index} .project-header h1`);
         savedProjectTitle.setAttribute("contenteditable", "false");
         changeProjectTitle(savedProjectTitle.textContent, index);
     };
@@ -357,17 +363,17 @@ function sortItems(sortType, projectIndex) {
 
 function changeItem(projectIndex, itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag) {
     projectList[projectIndex].editItem(itemIndex, newTitle, newDescription, format(new Date(newDueDate), "Pp"), Priorities[newPriority], newTag);
-    sortItems(document.querySelector(`#project-${projectIndex} > select`).value, projectIndex);
+    sortItems(document.querySelector(`#project-${projectIndex} .project-header select`).value, projectIndex);
 }
 
 function deleteItem(projectIndex, itemIndex) {
     projectList[projectIndex].removeItem(itemIndex);
-    sortItems(document.querySelector(`#project-${projectIndex} > select`).value, projectIndex);
+    sortItems(document.querySelector(`#project-${projectIndex} .project-header select`).value, projectIndex);
 }
 
 function addNewItem(projectIndex, title, description, date, priority, tag) {
     projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
-    sortItems(document.querySelector(`#project-${projectIndex} > select`).value, projectIndex);
+    sortItems(document.querySelector(`#project-${projectIndex} .project-header select`).value, projectIndex);
 }
 
 function addProject(title) {

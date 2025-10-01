@@ -7,6 +7,10 @@ body {
     margin: 0;
 }
 
+h1 {
+    margin: 0;
+}
+
 .header-bar {
     background-color: blueviolet;
     height: 100px;
@@ -27,10 +31,26 @@ body {
     gap: 20px;
 }
 
-.projects div {
+.projects > div {
     background-color: whitesmoke;
     border: 5px solid blueviolet;
     border-radius: 10px;
+}
+
+.project-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.project-header button, .project-header select {
+    background-color: black;
+    color: white;
+    height: 30px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 table {
