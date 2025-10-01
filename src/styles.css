@@ -12,16 +12,17 @@ h1 {
 }
 
 .header-bar {
-    background-color: blueviolet;
+    background-color: whitesmoke;
     height: 100px;
     width: 100%;
     margin-bottom: 10px;
+    border-bottom: 1px solid grey;
     display: flex;
     align-items: center;
 }
 
 .header-bar > h1 {
-    color: white;
+    color: black;
     margin: 0 0 0 5px;
 }
 
@@ -33,7 +34,7 @@ h1 {
 
 .projects > div {
     background-color: whitesmoke;
-    border: 5px solid blueviolet;
+    border: 1px solid grey;
     border-radius: 10px;
 }
 
