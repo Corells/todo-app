@@ -184,11 +184,6 @@ const renderDisplay = (function () {
         for (let i = 0; i < projectList.length; i++) {
             display.appendChild(updateProjectDisplay(projectList[i], i));
         }
-
-        const addProjectButton = document.createElement("button");
-        addProjectButton.addEventListener("click", () => showAddProjectDialog());
-        addProjectButton.textContent = "Add Project"
-        display.appendChild(addProjectButton);
     };
 
     const showAddItemDialog = (projectIndex) => {
@@ -332,6 +327,8 @@ const renderDisplay = (function () {
     confirmAddProject.addEventListener("click", () => confirmAddProjectDialog());
     const confirmAddItem = document.getElementById("confirm-add-item");
     confirmAddItem.addEventListener("click", () => confirmAddItemDialog());
+    const addProjectButton = document.querySelector(".add-project-button");
+    addProjectButton.addEventListener("click", () => showAddProjectDialog());
 
     return {updateProjectListDisplay, updateTodoListDisplay};
 })();
