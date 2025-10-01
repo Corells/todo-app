@@ -68,6 +68,17 @@ button, select{
     height: 30px;
 }
 
+.dialog-box {
+    width: 500px;
+    max-width: 500px;
+}
+
+#new-item-form, #new-project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 table {
     table-layout: fixed;
     width: 100%;
