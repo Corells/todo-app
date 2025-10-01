@@ -21,6 +21,12 @@ body {
     margin: 0 0 0 5px;
 }
 
+.projects {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
 .projects div {
     background-color: whitesmoke;
     border: 5px solid blueviolet;
