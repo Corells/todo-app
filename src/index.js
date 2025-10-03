@@ -5,8 +5,8 @@ import Priorities from "./Priorities";
 import {format} from "date-fns";
 
 const populateStorage = (function () {
-    const changeProjectStorage = (project) => {
-        localStorage.setItem(project.title, JSON.stringify(project));
+    const changeProjectStorage = (projectName, project) => {
+        localStorage.setItem(projectName, JSON.stringify(project));
     };
 
     const removeProjectStorage = (projectName) => {
@@ -382,36 +382,30 @@ function addNewItem(projectIndex, title, description, date, priority, tag) {
 }
 
 function addProject(title) {
-    projectList.push(new Project(title));
+    const newProject = new Project(title)
+    projectList.push(newProject);
     renderDisplay.updateProjectListDisplay();
+    populateStorage.changeProjectStorage(title, newProject);
 }
 
 function changeProjectTitle(newTitle, projectIndex) {
+    const oldTitle = projectList[projectIndex].title;
     projectList[projectIndex].title = newTitle;
     renderDisplay.updateProjectListDisplay();
+    populateStorage.removeProjectStorage(oldTitle);
+    populateStorage.changeProjectStorage(projectList[projectIndex].title, projectList[projectIndex]);
 }
 
 function removeProject(index) {
     if (window.confirm(`Delete ${projectList[index].title}?`)) {
+        populateStorage.removeProjectStorage(projectList[index].title)
         projectList.splice(index, 1);
-        renderDisplay.updateProjectListDisplay(projectList);
+        renderDisplay.updateProjectListDisplay();
     }
 }
 
 function main() {
-    addProject("Project1");
-    addProject("Project2");
-    addProject("Project3");
-
-    const date = format(new Date(), "Pp");
-    addNewItem(0, "Item1", "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas id quis laboriosam vero libero nisi, itaque accusantium dolor commodi. Nostrum amet non repudiandae quae illum facere. Eius aut officia consectetur?", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(0, "Item2", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(0, "Item3", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(1, "Item4", "Def desc", date, Priorities.HIGH, "PERSONAL");
-    addNewItem(1, "Item5", "Def desc", date, Priorities.HIGH, "PERSONAL");
-
-    deleteItem(0, 1);
-    deleteItem(1, 0);
+    
 
     console.log(projectList);
 };
