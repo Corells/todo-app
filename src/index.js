@@ -4,6 +4,22 @@ import Project from "./Project";
 import Priorities from "./Priorities";
 import {format} from "date-fns";
 
+const populateStorage = (function () {
+    const changeProjectStorage = (project) => {
+        localStorage.setItem(project.title, JSON.stringify(project));
+    };
+
+    const removeProjectStorage = (projectName) => {
+        localStorage.removeItem(projectName);
+    };
+
+    const getProjectStorage = (projectName) => {
+        return localStorage.getItem(projectName);
+    };
+
+    return {changeProjectStorage, removeProjectStorage, getProjectStorage};
+})();
+
 const renderDisplay = (function () {
     const display = document.querySelector(".projects");
     const addProjectDialog = document.getElementById("add-project-dialog");
