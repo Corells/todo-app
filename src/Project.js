@@ -13,6 +13,11 @@ class Project {
         this.#todoList = todoList;
     }
 
+    // Class must be reinitialized when retrieved from localStorage
+    static reInitialize(obj) {
+        return new Project(obj.title, obj.todoList);
+    }
+
     // JSON.stringify() cannot see private fields so this is needed
     toJSON() {
         let obj = {};

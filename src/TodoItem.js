@@ -20,6 +20,11 @@ class TodoItem {
         this.#tag = tag;
     }
 
+    // Class must be reinitialized when retrieved from localStorage
+    static reInitialize(obj) {
+        return new TodoItem(obj.title, obj.description, obj.dueDate, obj.priority, obj.tag);
+    }
+
     // JSON.stringify() cannot see private fields so this is needed
     toJSON() {
         let obj = {};

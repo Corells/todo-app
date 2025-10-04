@@ -16,9 +16,12 @@ const populateStorage = (function () {
     const loadProjectStorage = () => {
         for (const key in localStorage) {
             if (!Object.hasOwn(localStorage, key)) continue;
-            const element = JSON.parse(localStorage[key]);
-            element.todoList = JSON.parse(element.todoList);
-            projectList.push(element);
+            let project = JSON.parse(localStorage[key]);
+            project.todoList = project.todoList.map(i => JSON.parse(i));
+            project.todoList = project.todoList.map(i => TodoItem.reInitialize(i));
+            project = Project.reInitialize(project);
+
+            projectList.push(project);
         }
     };
 
@@ -415,7 +418,11 @@ function removeProject(index) {
 function main() {
     populateStorage.loadProjectStorage();
     console.log(projectList);
+    // Yes renderDisplay has to be called twice, it's dumb
     renderDisplay.updateProjectListDisplay();
+    for (let i = 0; i < projectList.length; i++) {
+        sortItems("Title", i);
+    }
 };
 
 const projectList = [];
