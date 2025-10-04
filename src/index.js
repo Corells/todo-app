@@ -6,7 +6,7 @@ import {format} from "date-fns";
 
 const populateStorage = (function () {
     const changeProjectStorage = (projectName, project) => {
-        localStorage.setItem(projectName, JSON.stringify(project));
+        localStorage.setItem(projectName, project.parsed());
     };
 
     const removeProjectStorage = (projectName) => {
@@ -369,16 +369,19 @@ function sortItems(sortType, projectIndex) {
 function changeItem(projectIndex, itemIndex, newTitle, newDescription, newDueDate, newPriority, newTag) {
     projectList[projectIndex].editItem(itemIndex, newTitle, newDescription, format(new Date(newDueDate), "Pp"), Priorities[newPriority], newTag);
     sortItems(document.querySelector(`#project-${projectIndex} .project-header select`).value, projectIndex);
+    populateStorage.changeProjectStorage(projectList[projectIndex].title, projectList[projectIndex]);
 }
 
 function deleteItem(projectIndex, itemIndex) {
     projectList[projectIndex].removeItem(itemIndex);
     sortItems(document.querySelector(`#project-${projectIndex} .project-header select`).value, projectIndex);
+    populateStorage.changeProjectStorage(projectList[projectIndex].title, projectList[projectIndex]);
 }
 
 function addNewItem(projectIndex, title, description, date, priority, tag) {
     projectList[projectIndex].addItem(new TodoItem(title, description, date, priority, tag));
     sortItems(document.querySelector(`#project-${projectIndex} .project-header select`).value, projectIndex);
+    populateStorage.changeProjectStorage(projectList[projectIndex].title, projectList[projectIndex]);
 }
 
 function addProject(title) {

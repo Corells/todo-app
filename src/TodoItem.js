@@ -20,6 +20,17 @@ class TodoItem {
         this.#tag = tag;
     }
 
+    // JSON.stringify() cannot see private fields so this is needed
+    parsed() {
+        let obj = {};
+        obj.title = this.#title;
+        obj.description = this.#description;
+        obj.dueDate = this.#dueDate;
+        obj.priority = this.#priority;
+        obj.tag = this.#tag;
+        return JSON.stringify(obj);
+    }
+
     set title(newTitle) {
         this.#title = newTitle;
     }
