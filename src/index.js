@@ -209,7 +209,7 @@ const renderDisplay = (function () {
     const confirmAddItemDialog = () => {
         const itemTitle = document.getElementById("item-title").value;
         const itemDescription = document.getElementById("item-description").value;
-        const itemDueDate = format(document.getElementById("item-due-date").value, "Pp");
+        const itemDueDate = document.getElementById("item-due-date").value ? format(document.getElementById("item-due-date").value, "Pp") : format(new Date(), "Pp");
         const itemPriority = document.getElementById("item-priority").value;
         const itemTag = document.getElementById("item-tag").value;
 
