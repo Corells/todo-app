@@ -239,6 +239,7 @@ const renderDisplay = (function () {
     const allowEditProjectTitle = (index) => {
         const editingProjectTitle = document.querySelector(`#project-${index} .project-header h1`);
         editingProjectTitle.setAttribute("contenteditable", "true");
+        editingProjectTitle.focus();
         
         const editButton = document.querySelector(`#project-${index} .project-header #edit`);
         editButton.style.display = "none";
@@ -249,6 +250,11 @@ const renderDisplay = (function () {
 
     const saveProjectTitle = (index) => {
         const savedProjectTitle = document.querySelector(`#project-${index} .project-header h1`);
+        if (!savedProjectTitle.textContent) {
+            alert("Project title cannot be empty");
+            savedProjectTitle.focus();
+            return;
+        } 
         savedProjectTitle.setAttribute("contenteditable", "false");
         changeProjectTitle(savedProjectTitle.textContent, index);
     };
