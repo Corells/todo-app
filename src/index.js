@@ -6,18 +6,23 @@ import {format} from "date-fns";
 
 const populateStorage = (function () {
     const changeProjectStorage = (projectName, project) => {
-        localStorage.setItem(projectName, project.parsed());
+        localStorage.setItem(projectName, project.toJSON());
     };
 
     const removeProjectStorage = (projectName) => {
         localStorage.removeItem(projectName);
     };
 
-    const getProjectStorage = (projectName) => {
-        return localStorage.getItem(projectName);
+    const loadProjectStorage = () => {
+        for (const key in localStorage) {
+            if (!Object.hasOwn(localStorage, key)) continue;
+            const element = JSON.parse(localStorage[key]);
+            element.todoList = JSON.parse(element.todoList);
+            projectList.push(element);
+        }
     };
 
-    return {changeProjectStorage, removeProjectStorage, getProjectStorage};
+    return {changeProjectStorage, removeProjectStorage, loadProjectStorage};
 })();
 
 const renderDisplay = (function () {
@@ -408,9 +413,9 @@ function removeProject(index) {
 }
 
 function main() {
-    
-
+    populateStorage.loadProjectStorage();
     console.log(projectList);
+    renderDisplay.updateProjectListDisplay();
 };
 
 const projectList = [];

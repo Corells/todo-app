@@ -21,7 +21,7 @@ class TodoItem {
     }
 
     // JSON.stringify() cannot see private fields so this is needed
-    parsed() {
+    toJSON() {
         let obj = {};
         obj.title = this.#title;
         obj.description = this.#description;

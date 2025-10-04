@@ -14,11 +14,11 @@ class Project {
     }
 
     // JSON.stringify() cannot see private fields so this is needed
-    parsed() {
+    toJSON() {
         let obj = {};
         obj.title = this.#title;
         obj.todoList = []
-        this.#todoList.forEach(i => obj.todoList.push(i.parsed()));
+        this.#todoList.forEach(i => obj.todoList.push(i.toJSON()));
         return JSON.stringify(obj);
     }
 
